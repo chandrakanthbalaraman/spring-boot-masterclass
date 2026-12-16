@@ -1,0 +1,23 @@
+# Shared local infrastructure for every phase.
+# Lives at the repo root and stays visible when inactive phase folders are hidden.
+
+services:
+  postgres:
+    image: postgres:19
+    container_name: spring-boot-masterclass-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-learner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-learner}
+      POSTGRES_DB: ${POSTGRES_DB:-masterclass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-learner} -d ${POSTGRES_DB:-masterclass}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:

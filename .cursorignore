@@ -1,0 +1,11 @@
+phase-00-java-foundations
+phase-01-spring-ecosystem
+phase-03-boot-internals
+phase-04-mvc-rest
+phase-05-data-jpa
+phase-06-security
+phase-07-advanced-boot
+phase-08-production-observability
+phase-09-testing-quality
+phase-10-architecture
+**/target/
