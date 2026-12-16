@@ -1,7 +1,7 @@
 {
   "files.exclude": {
     "phase-00-java-foundations": true,
-    "phase-01-spring-ecosystem": true,
+    "phase-02-core-ioc-di": true,
     "phase-03-boot-internals": true,
     "phase-04-mvc-rest": true,
     "phase-05-data-jpa": true,
@@ -13,7 +13,7 @@
   },
   "search.exclude": {
     "phase-00-java-foundations": true,
-    "phase-01-spring-ecosystem": true,
+    "phase-02-core-ioc-di": true,
     "phase-03-boot-internals": true,
     "phase-04-mvc-rest": true,
     "phase-05-data-jpa": true,
@@ -25,5 +25,6 @@
   },
   "files.watcherExclude": {
     "**/target/**": true
-  }
+  },
+  "java.configuration.updateBuildConfiguration": "interactive"
 }
