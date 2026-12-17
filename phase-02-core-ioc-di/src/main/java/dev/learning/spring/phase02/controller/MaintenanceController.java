@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import dev.learning.spring.phase02.dto.MaintenanceRequest;
 import dev.learning.spring.phase02.dto.MaintenanceResponse;
+import dev.learning.spring.phase02.dto.MaintenanceSummaryReport;
 import dev.learning.spring.phase02.service.MaintenanceService;
 
 @RestController
@@ -41,5 +42,24 @@ public class MaintenanceController {
         return ResponseEntity.ok(maintenanceService.getAllMaintenances());
     }
 
+    @GetMapping("/status/{status}")
+    public ResponseEntity<List<MaintenanceResponse>> getMaintenancesByStatus(@PathVariable String status) {
+        return ResponseEntity.ok(maintenanceService.getMaintenancesByStatus(status));
+    }
+
+    @PostMapping("/{id}/assign")
+    public ResponseEntity<MaintenanceResponse> assignTechnician(@PathVariable String id, @RequestBody String technicianId) {
+        return ResponseEntity.ok(maintenanceService.assignTechnician(id, technicianId));
+    }
+
+    @PutMapping("/{id}/status")
+    public ResponseEntity<MaintenanceResponse> updateMaintenanceStatus(@PathVariable String id, @RequestBody String status) {
+        return ResponseEntity.ok(maintenanceService.updateMaintenanceStatus(id, status));
+    }
+
+    @GetMapping("/summary")
+    public ResponseEntity<MaintenanceSummaryReport> getMaintenanceSummaryReport() {
+        return ResponseEntity.ok(maintenanceService.getMaintenanceSummaryReport());
+    }
 
 }
