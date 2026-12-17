@@ -1,6 +1,7 @@
 package dev.learning.spring.phase02.service.impl;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
@@ -38,6 +39,7 @@ public class TechnicianServiceImpl implements TechnicianService {
 	@Override
 	public TechnicianResponse createTechnician(TechnicianRequest technician) {
 		TechnicianEntity technicianEntity = TechnicianEntity.builder()
+            .id(UUID.randomUUID().toString())
 			.name(technician.name())
 			.build();
 		technicianRepository.save(technicianEntity);

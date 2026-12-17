@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 import dev.learning.spring.phase02.dto.TechnicianRequest;
 import dev.learning.spring.phase02.dto.TechnicianResponse;
 import dev.learning.spring.phase02.service.TechnicianService;
@@ -37,12 +39,14 @@ public class TechnicianController {
     }
 
     @PostMapping
-    public ResponseEntity<TechnicianResponse> createTechnician(@RequestBody TechnicianRequest technician) {
+    public ResponseEntity<TechnicianResponse> createTechnician(@Valid @RequestBody TechnicianRequest technician) {
         return ResponseEntity.ok(technicianService.createTechnician(technician));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TechnicianResponse> updateTechnician(@PathVariable String id, @RequestBody TechnicianRequest technician) {
+    public ResponseEntity<TechnicianResponse> updateTechnician(
+            @PathVariable String id,
+            @Valid @RequestBody TechnicianRequest technician) {
         return ResponseEntity.ok(technicianService.updateTechnician(id, technician));
     }
 

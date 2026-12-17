@@ -3,7 +3,6 @@ package dev.learning.spring.phase02.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -12,9 +11,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
+import dev.learning.spring.phase02.dto.AssignTechnicianRequest;
 import dev.learning.spring.phase02.dto.MaintenanceRequest;
 import dev.learning.spring.phase02.dto.MaintenanceResponse;
 import dev.learning.spring.phase02.dto.MaintenanceSummaryReport;
+import dev.learning.spring.phase02.dto.UpdateMaintenanceStatusRequest;
 import dev.learning.spring.phase02.service.MaintenanceService;
 
 @RestController
@@ -28,7 +31,7 @@ public class MaintenanceController {
     }
 
     @PostMapping
-    public ResponseEntity<MaintenanceResponse> createMaintenance(@RequestBody MaintenanceRequest maintenance) {
+    public ResponseEntity<MaintenanceResponse> createMaintenance(@Valid @RequestBody MaintenanceRequest maintenance) {
         return ResponseEntity.ok(maintenanceService.createMaintenance(maintenance));
     }
 
@@ -47,14 +50,18 @@ public class MaintenanceController {
         return ResponseEntity.ok(maintenanceService.getMaintenancesByStatus(status));
     }
 
-    @PostMapping("/{id}/assign")
-    public ResponseEntity<MaintenanceResponse> assignTechnician(@PathVariable String id, @RequestBody String technicianId) {
-        return ResponseEntity.ok(maintenanceService.assignTechnician(id, technicianId));
+    @PutMapping("/{id}/assign")
+    public ResponseEntity<MaintenanceResponse> assignTechnician(
+            @PathVariable String id,
+            @Valid @RequestBody AssignTechnicianRequest request) {
+        return ResponseEntity.ok(maintenanceService.assignTechnician(id, request.technicianId()));
     }
 
     @PutMapping("/{id}/status")
-    public ResponseEntity<MaintenanceResponse> updateMaintenanceStatus(@PathVariable String id, @RequestBody String status) {
-        return ResponseEntity.ok(maintenanceService.updateMaintenanceStatus(id, status));
+    public ResponseEntity<MaintenanceResponse> updateMaintenanceStatus(
+            @PathVariable String id,
+            @Valid @RequestBody UpdateMaintenanceStatusRequest request) {
+        return ResponseEntity.ok(maintenanceService.updateMaintenanceStatus(id, request.status()));
     }
 
     @GetMapping("/summary")

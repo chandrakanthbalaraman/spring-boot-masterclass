@@ -68,7 +68,7 @@ public class MaintenanceServiceImpl implements MaintenanceService {
 	public List<MaintenanceResponse> getMaintenancesByStatus(String status) {
 		return maintenanceRepository.findAll()
 			.stream()
-			.filter(maintenance -> maintenance.getStatus().equals(status))
+			.filter(maintenance -> maintenance.getStatus().equals(MaintenanceStatus.valueOf(status)))
 			.map(this::toResponse)
 			.toList();
 	}
@@ -86,11 +86,10 @@ public class MaintenanceServiceImpl implements MaintenanceService {
 	}
 
 	@Override
-	public MaintenanceResponse updateMaintenanceStatus(String maintenanceId, String status) {
+	public MaintenanceResponse updateMaintenanceStatus(String maintenanceId, MaintenanceStatus requestedStatus) {
 		MaintenanceEntity maintenanceEntity = maintenanceRepository.findById(maintenanceId)
 			.orElseThrow(() -> new MaintenanceNotFoundException("Maintenance not found"));
 		MaintenanceStatus currentStatus = maintenanceEntity.getStatus();
-		MaintenanceStatus requestedStatus = MaintenanceStatus.valueOf(status);
 		allowedNext(currentStatus)
 			.filter(requestedStatus::equals)
 			.orElseThrow(() -> new InvalidMaintenanceStatusTransitionException(
