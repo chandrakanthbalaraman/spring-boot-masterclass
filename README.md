@@ -1,6 +1,6 @@
 # Spring Boot Mastery Roadmap
 
-From Spring Boot fundamentals to production-grade backend engineering. One phase is active at a time. Lessons live as packages inside that phase's application (for example `l23_injection`), not as separate apps.
+From Spring Boot fundamentals to production-grade backend engineering. One phase is active at a time. Lessons live as concern packages inside that phase's application (for example `events`, `aspect`, `scope`), not as separate apps.
 
 Baseline for this repo: Java 21, Spring Boot 4.2.0, Maven with the Maven Wrapper. Base package: `dev.learning.spring` (phase 1 is `dev.learning.spring.phase01`).
 
