@@ -16,10 +16,3 @@ management:
   endpoint:
     health:
       show-details: always
-
-notification:
-  provider: console
-
-logging:
-  level:
-    dev.learning.spring.phase02: INFO

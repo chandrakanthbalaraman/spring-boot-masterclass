@@ -1,0 +1,6 @@
+notification:
+  provider: email
+
+logging:
+  level:
+    dev.learning.spring.phase02: WARN

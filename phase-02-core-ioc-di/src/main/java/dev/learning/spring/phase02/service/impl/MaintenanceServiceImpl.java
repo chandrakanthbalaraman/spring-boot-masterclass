@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 import dev.learning.spring.phase02.dto.MaintenanceRequest;
@@ -14,6 +15,9 @@ import dev.learning.spring.phase02.dto.TechnicianResponse;
 import dev.learning.spring.phase02.entity.MaintenanceEntity;
 import dev.learning.spring.phase02.entity.TechnicianEntity;
 import dev.learning.spring.phase02.enums.MaintenanceStatus;
+import dev.learning.spring.phase02.events.MaintenanceCreatedEvent;
+import dev.learning.spring.phase02.events.MaintenanceResolvedEvent;
+import dev.learning.spring.phase02.events.TechnicianAssignedEvent;
 import dev.learning.spring.phase02.exception.InvalidMaintenanceStatusTransitionException;
 import dev.learning.spring.phase02.exception.MaintenanceNotFoundException;
 import dev.learning.spring.phase02.exception.TechnicianNotFoundException;
@@ -28,9 +32,15 @@ public class MaintenanceServiceImpl implements MaintenanceService {
 
 	private final MaintenanceRepository maintenanceRepository;
 	private final TechnicianRepository technicianRepository;
-	public MaintenanceServiceImpl(MaintenanceRepository maintenanceRepository, TechnicianRepository technicianRepository) {
+	private final ApplicationEventPublisher eventPublisher;
+
+	public MaintenanceServiceImpl(
+			MaintenanceRepository maintenanceRepository,
+			TechnicianRepository technicianRepository,
+			ApplicationEventPublisher eventPublisher) {
 		this.maintenanceRepository = maintenanceRepository;
 		this.technicianRepository = technicianRepository;
+		this.eventPublisher = eventPublisher;
 	}
 
 	@Override
@@ -46,6 +56,11 @@ public class MaintenanceServiceImpl implements MaintenanceService {
 			.createdAt(LocalDateTime.now())
 			.build();
 		MaintenanceEntity savedMaintenanceEntity = maintenanceRepository.save(maintenanceEntity);
+		eventPublisher.publishEvent(new MaintenanceCreatedEvent(
+			savedMaintenanceEntity.getId(),
+			savedMaintenanceEntity.getName(),
+			savedMaintenanceEntity.getReportedBy()
+		));
 		return MaintenanceResponseWrapper.wrap(savedMaintenanceEntity, null);
 	}
 
@@ -82,6 +97,14 @@ public class MaintenanceServiceImpl implements MaintenanceService {
 		maintenanceEntity.setTechnicianId(technicianId);
 		maintenanceEntity.setStatus(MaintenanceStatus.ASSIGNED);
 		maintenanceRepository.save(maintenanceEntity);
+
+		eventPublisher.publishEvent(new TechnicianAssignedEvent(
+			maintenanceEntity.getId(),
+			technicianEntity.getId(),
+			technicianEntity.getName(),
+			maintenanceEntity.getReportedBy()
+		));
+
 		return MaintenanceResponseWrapper.wrap(maintenanceEntity, TechnicianResponseWrapper.wrap(technicianEntity));
 	}
 
@@ -96,6 +119,15 @@ public class MaintenanceServiceImpl implements MaintenanceService {
 				"Cannot change status from %s to %s".formatted(currentStatus, requestedStatus)));
 		maintenanceEntity.setStatus(requestedStatus);
 		maintenanceRepository.save(maintenanceEntity);
+
+		if (requestedStatus == MaintenanceStatus.RESOLVED) {
+			eventPublisher.publishEvent(new MaintenanceResolvedEvent(
+				maintenanceEntity.getId(),
+				maintenanceEntity.getName(),
+				maintenanceEntity.getReportedBy()
+			));
+		}
+
 		return toResponse(maintenanceEntity);
 	}
 
