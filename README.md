@@ -8,7 +8,7 @@ Baseline for this repo: Java 21, Spring Boot 4.2.0, Maven with the Maven Wrapper
 | --- | --- | --- |
 | 0 — Java and backend prerequisites | phase-00-java-foundations | Not started |
 | 1 — Introduction to the Spring ecosystem | phase-01-spring-ecosystem | In progress |
-| 2 — Spring Core: IoC, DI and bean lifecycle | phase-02-core-ioc-di | Not started |
+| 2 — Spring Core: IoC, DI and bean lifecycle | phase-02-core-ioc-di | In progress |
 | 3 — Spring Boot fundamentals and internal mechanisms | phase-03-boot-internals | Not started |
 | 4 — Spring MVC and REST API development | phase-04-mvc-rest | Not started |
 | 5 — Persistence and Spring Data JPA | phase-05-data-jpa | Not started |

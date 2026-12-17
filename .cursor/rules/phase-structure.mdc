@@ -1,0 +1,17 @@
+---
+description: Phase layout and coding standards for spring-boot-masterclass. Follow the spring-masterclass-phases skill before creating or editing a phase.
+alwaysApply: true
+---
+
+# Phase structure
+
+Before creating or editing a phase module, lesson package, controller, service, repository, DTO, exception, test, `pom.xml`, or `application.yml`, read and follow `.cursor/skills/spring-masterclass-phases/SKILL.md`.
+
+Until that skill says otherwise:
+
+- One Spring Boot application per phase. Lessons are packages inside it, such as `dev.learning.spring.phase02.l23_injection`.
+- Package `dev.learning.spring.phaseNN`. Java 21. Spring Boot 4.2.0 on the phase POM via `spring-boot-starter-parent`. The root POM is an aggregator only.
+- Layers: `controller`, `service` (interface), `service.impl`, `repository`, `dto` (records), `exception`.
+- Constructor injection with `private final` fields. No field `@Autowired`.
+- Config in `application.yml`. Actuator exposes `health` and `info` on port 8080.
+- Do not add code under phase folders listed in `.cursorignore`.

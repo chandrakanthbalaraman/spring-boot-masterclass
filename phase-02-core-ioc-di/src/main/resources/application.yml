@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: Phase02
+
+  profiles:
+    active: dev
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      show-details: always
+
+notification:
+  provider: console
+
+logging:
+  level:
+    dev.learning.spring.phase02: INFO
