@@ -109,8 +109,9 @@ public class MaintenanceServiceImpl implements MaintenanceService {
 
     @Override
     public void deleteMaintenanceById(UUID id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteMaintenanceById'");
+        maintenanceRepository.findById(id)
+            .orElseThrow(() -> new MaintenanceNotFoundException("Maintenance not found with id: " + id));
+        maintenanceRepository.deleteById(id);
     }
 
     private MaintenanceResponse convertToResponse(MaintenanceEntity maintenanceEntity) {
