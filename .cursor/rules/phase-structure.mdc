@@ -1,0 +1,18 @@
+---
+description: Phase layout and coding standards for spring-boot-masterclass. Follow the spring-masterclass-phases skill before creating or editing a phase.
+alwaysApply: true
+---
+
+# Phase structure
+
+Before creating or editing a phase module, concern package, controller, service, repository, entity, DTO, enum, exception, event, aspect, config, test, `pom.xml`, or `application.yml`, read and follow `.cursor/skills/spring-masterclass-phases/SKILL.md`.
+
+Until that skill says otherwise:
+
+- One Spring Boot application per phase. Lesson code lives in packages under `dev.learning.spring.phaseNN` (concern packages such as `events`, `aspect`, `scope` — not separate Boot apps).
+- Package `dev.learning.spring.phaseNN`. Java 21. Spring Boot 4.2.0 on the phase POM via `spring-boot-starter-parent`. The root POM is an aggregator only.
+- Core layers: `controller`, `service` (interface), `service.impl`, `repository`, `entity` (`…Entity`), `dto` (request/response records), `enums`, `exception`, `util` (`…ResponseWrapper`).
+- IoC concern packages when teaching them: `config`, `notification`, `events`, `aspect`, `lifecycle`, `scope`.
+- Constructor injection with `private final` fields. No field `@Autowired`. Controllers depend on service interfaces only.
+- Config in YAML (`application.yml`; profile files when needed). Actuator exposes `health` and `info` on port 8080.
+- Prefer the richest shipped phase as reference (`phase-02-core-ioc-di` after phase 2). Do not add code under phase folders listed in `.cursorignore`.
