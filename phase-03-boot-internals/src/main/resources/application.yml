@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: facility-maintenance-service
+
+  profiles:
+    active: dev
+
+server:
+  port: 8080
+
+maintenance:
+  enabled: true
+  facility-name: New Jersey Operations Center
+  default-duration: 30m
+  max-retries: 3
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    dev.learning.spring.phase03: DEBUG
