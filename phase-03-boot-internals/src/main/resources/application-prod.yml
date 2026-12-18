@@ -1,0 +1,12 @@
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    dev.learning.spring.phase03: INFO
+
+spring:
+  devtools:
+    restart:
+      enabled: false
