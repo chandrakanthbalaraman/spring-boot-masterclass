@@ -11,6 +11,6 @@
 	<description>Spring Boot mastery roadmap. Each phase keeps its own Spring Boot parent.</description>
 
 	<modules>
-		<module>phase-03-boot-internals</module>
+		<module>phase-04-mvc-rest</module>
 	</modules>
 </project>

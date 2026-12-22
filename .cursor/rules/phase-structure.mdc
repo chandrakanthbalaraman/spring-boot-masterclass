@@ -15,4 +15,4 @@ Until that skill says otherwise:
 - IoC concern packages when teaching them: `config`, `notification`, `events`, `aspect`, `lifecycle`, `scope`.
 - Constructor injection with `private final` fields. No field `@Autowired`. Controllers depend on service interfaces only.
 - Config in YAML (`application.yml`; profile files when needed). Actuator exposes `health` and `info` on port 8080.
-- Prefer the richest shipped phase as reference (`phase-02-core-ioc-di` after phase 2). Do not add code under phase folders listed in `.cursorignore`.
+- Prefer the richest shipped phase as reference (`phase-04-mvc-rest` after phase 4 starts). Do not add code under phase folders listed in `.cursorignore`.

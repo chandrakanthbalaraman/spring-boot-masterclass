@@ -24,7 +24,7 @@ Baseline started in `phase-01-spring-ecosystem`. `phase-02-core-ioc-di` extends 
 
 ## Phase module
 
-New phases copy the phase-01 skeleton, then apply every [Phase notes](#phase-notes) subsection that has shipped. Prefer the richest shipped phase as the reference when in doubt (`phase-02-core-ioc-di` after phase 2).
+New phases copy the phase-01 skeleton, then apply every [Phase notes](#phase-notes) subsection that has shipped. Prefer the richest shipped phase as the reference when in doubt (`phase-04-mvc-rest` after phase 4 starts; `phase-02-core-ioc-di` remains the domain-layer reference).
 
 ```
 phase-NN-kebab-name/
@@ -245,3 +245,22 @@ Do not invent numbered lesson packages (`l23_injection`) unless the user asks fo
 **Starters used in this phase**
 
 `spring-boot-starter`, `web`, `actuator`, `validation`, `aspectj`, `test`, plus Lombok (`provided`).
+
+### Phase 3 — Spring Boot fundamentals and internal mechanisms
+
+Reference module: `phase-03-boot-internals`. Package `dev.learning.spring.phase03`.
+
+- Domain stays `Maintenance`, simplified for Boot internals lessons (`facilityName`, `description`, `duration`, `scheduledAt`).
+- HTTP base path is `/api/v1/maintenances`. Identifiers are `UUID`. Timestamps are `Instant`.
+- Concern packages cover auto-configuration (`config`, `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`), `@ConfigurationProperties`, runners, events, banner, and `logback-spring.xml`.
+- `GlobalExceptionHandler` returns `ProblemDetail`. DevTools is optional on the phase POM.
+
+### Phase 4 — Spring MVC and REST API development
+
+Reference module: `phase-04-mvc-rest`. Package `dev.learning.spring.phase04`.
+
+- Start from the Boot skeleton: `Phase04Application`, layer packages, `application.yml`, and `Phase04ApplicationTests`. Add lesson code when the lesson asks for it.
+- Keep the shared layers from phase 2: `controller`, `service`, `service.impl`, `repository`, `entity`, `dto`, `enums`, `exception`, `util`, `config`.
+- Phase 4 uses Spring Data JPA with PostgreSQL from `infra/docker-compose.yml` (user's choice; overrides the usual "JPA is phase 5" rule for this phase). Datasource settings live in `application.yml` with env-var defaults. Do not add Security starters.
+- REST errors belong in `@RestControllerAdvice` as `ProblemDetail`.
+- Starters: `spring-boot-starter`, `web`, `actuator`, `validation`, `data-jpa`, `postgresql` (runtime), `test`, plus Lombok (`provided`).
